@@ -37,9 +37,13 @@ jobs:
 
       - name: Extract project
         run: unzip -o RevizeScan-prototyp.zip -d .
-             
-      - name: Fix Java compatibility
-        run: sed -i 's/VERSION_1_8/VERSION_17/g' RevizeScan/app/build.gradle.kts
+      
+      - name: Check Java and Kotlin settings
+        run: |
+          echo "=== Gradle configuration ==="
+          grep -nE '1.8|17|jvmTarget|sourceCompatibility|targetCompatibility|VERSION_' RevizeScan/app/build.gradle.kts
+          echo "=== Gradle properties ==="
+          find RevizeScan -name gradle.properties -exec cat {} \;             
 
       - name: Build APK
         run: gradle -p RevizeScan assembleDebug
