@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'RevizeScan-prototyp.zip'
+      - 'RevizeScan-opraveny.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -o RevizeScan-prototyp.zip -d .
+        run: unzip -o RevizeScan-opraveny.zip -d .
       
       - name: Check Java and Kotlin settings
         run: |
